@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TowerDefends — Upgrade-studio</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="studio">
+  <header>
+    <h1>🎨 Upgrade-studio</h1>
+    <span class="dim">Pas het uiterlijk van elke toren, held en vijand aan — per niveau.</span>
+    <span style="flex:1"></span>
+    <button id="bExport" title="Download looks.json">⬇ Exporteer</button>
+    <button id="bImport" type="button">⬆ Importeer</button><input id="fImport" type="file" accept=".json,application/json" class="hidden">
+    <button id="bResetAll" class="danger">Alles herstellen</button>
+    <a href="index.html"><button class="primary">▶ Naar het spel</button></a>
+  </header>
+  <aside id="ents">
+    <input id="search" type="text" placeholder="Zoeken…" style="width:100%">
+    <div id="entList"></div>
+  </aside>
+  <main id="stage">
+    <canvas id="preview"></canvas>
+    <div id="levels"></div>
+  </main>
+  <aside id="props"></aside>
+</div>
+<div id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/looks.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

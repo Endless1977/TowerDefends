@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>TowerDefends — alle tower defenses in één spel</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= MENU ================= -->
+<div id="menu">
+  <div class="menu-wrap">
+    <div class="title-row">
+      <svg width="70" height="84" viewBox="0 0 100 120" aria-label="Wapen van Endless">
+        <defs><clipPath id="sh"><path d="M5 5 H95 V60 Q95 100 50 115 Q5 100 5 60 Z"/></clipPath></defs>
+        <path d="M5 5 H95 V60 Q95 100 50 115 Q5 100 5 60 Z" fill="#1f4f9a" stroke="#ffd23f" stroke-width="4"/>
+        <g clip-path="url(#sh)">
+          <path d="M0 82 Q12 76 25 82 T50 82 T75 82 T100 82 V120 H0 Z" fill="#2d7fd6"/>
+          <path d="M0 92 Q12 86 25 92 T50 92 T75 92 T100 92" fill="none" stroke="#bfe3ff" stroke-width="3"/>
+          <path d="M0 102 Q12 96 25 102 T50 102 T75 102 T100 102" fill="none" stroke="#bfe3ff" stroke-width="3"/>
+        </g>
+        <path d="M32 78 Q30 62 46 62 Q58 62 64 70 Q60 58 60 48 Q60 36 66 33 Q72 31 72 38 L76 40 L71 42 Q66 42 66 50 Q66 64 72 74 Q66 82 46 82 Q36 82 32 78 Z" fill="#fff" stroke="#9ab" stroke-width="1"/>
+        <g fill="#ffd23f">
+          <path id="st" d="M0 -5 L1.5 -1.5 L5 -1.5 L2.2 0.8 L3.2 4.5 L0 2.3 L-3.2 4.5 L-2.2 0.8 L-5 -1.5 L-1.5 -1.5 Z"/>
+          <use href="#st" transform="translate(22 30)"/><use href="#st" transform="translate(34 20)"/><use href="#st" transform="translate(50 16)"/><use href="#st" transform="translate(66 20)"/><use href="#st" transform="translate(78 30)"/>
+        </g>
+        <text x="50" y="13" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffd23f" font-family="Georgia,serif" letter-spacing="1.5">ENDLESS</text>
+      </svg>
+      <div>
+        <h1>TowerDefends</h1>
+        <div class="sub">Alle tower defenses in één spel — solo of online met maximaal 4 spelers</div>
+      </div>
+      <span style="flex:1"></span>
+      <a href="editor.html"><button>🎨 Upgrade-studio</button></a>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <label>Je naam <input id="inName" type="text" maxlength="16" placeholder="Speler"></label>
+        <span style="flex:1"></span>
+        <button id="bMute">🔊 Geluid aan</button>
+      </div>
+    </div>
+
+    <div class="card" id="cardMode">
+      <h2>Kies een spelstijl</h2>
+      <div class="grid-modes" id="modes"></div>
+      <div class="row" style="margin-top:10px">
+        <label>Kaart <select id="selMap"></select></label>
+        <span class="dim" id="modeInfo" style="flex:1"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kies je held</h2>
+      <div class="grid-heroes" id="heroes"></div>
+    </div>
+
+    <div class="card" id="cardPlay">
+      <h2>Spelen</h2>
+      <div class="row">
+        <button class="primary" id="bSolo">▶ Solo spelen</button>
+        <button id="bHost">🌐 Online hosten</button>
+        <span class="dim">of meedoen met code</span>
+        <input id="inCode" type="text" maxlength="5" placeholder="CODE" style="width:100px;text-transform:uppercase">
+        <button id="bJoin">Meedoen</button>
+      </div>
+      <div id="lobby" class="hidden" style="margin-top:14px">
+        <div class="row"><span>Code voor je vrienden:</span> <span class="code" id="lobbyCode">-----</span> <button id="bCopy">Kopieer</button></div>
+        <div class="lobby-players" id="lobbyPlayers"></div>
+        <div class="row" style="margin-top:10px">
+          <button class="primary hidden" id="bStart">▶ Start het spel</button>
+          <span class="dim" id="lobbyNote"></span>
+          <span style="flex:1"></span>
+          <button class="danger" id="bLeave">Verlaten</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="credits">
+      Lead designer: Joris Zuijdervliet (Endless) · <a href="https://github.com/Endless1977/TowerDefends">GitHub</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SPEL ================= -->
+<div id="game" class="hidden">
+  <div id="topbar">
+    <span class="stat" id="tMode"></span>
+    <span class="stat" id="tWave"></span>
+    <span class="stat" id="tLives"></span>
+    <span class="stat gold" id="tGold"></span>
+    <span class="stat" id="tPhase"></span>
+    <span class="msg" id="tMsg"></span>
+    <button id="bSpeed" title="Snelheid (F)">1×</button>
+    <button id="bPause" title="Pauze (P)">⏸</button>
+    <button id="bMute2">🔊</button>
+    <button id="bMenu">☰ Menu</button>
+  </div>
+  <div id="field"><canvas id="cv"></canvas></div>
+  <div id="side"></div>
+</div>
+
+<div id="overlay" class="hidden"><div class="card" id="overlayCard"></div></div>
+<div id="toast"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/looks.js"></script>
+<script src="js/net.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
